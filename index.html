@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA — Салон Краси</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #1A1A1A;
+    --cream:   #F7F3EE;
+    --gold:    #C9A96E;
+    --muted:   #8B6F5E;
+    --beige:   #E8DDD3;
+    --white:   #FDFAF7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    mix-blend-mode: normal;
+    background: transparent;
+    transition: background .4s, backdrop-filter .4s;
+  }
+  nav.scrolled {
+    background: rgba(247,243,238,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--beige);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    letter-spacing: .25em; color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; opacity: .7;
+    transition: opacity .2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .65rem 1.6rem; border: 1px solid var(--gold); color: var(--gold);
+    text-decoration: none; transition: background .2s, color .2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative; overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(10rem, 22vw, 22rem);
+    font-weight: 300; letter-spacing: -.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,169,110,.18);
+    white-space: nowrap; pointer-events: none;
+    line-height: 1;
+    animation: slowdrift 18s ease-in-out infinite alternate;
+  }
+  @keyframes slowdrift {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to   { transform: translate(-50%, -52%) scale(1.03); }
+  }
+
+  .hero-eyebrow {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300;
+    line-height: 1.06; color: var(--white); max-width: 700px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    margin-top: 1.8rem; max-width: 360px;
+    font-size: .9rem; line-height: 1.7; color: rgba(253,250,247,.55);
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 2.5rem; margin-top: 3rem;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: .9rem 2.6rem; background: var(--gold); color: var(--ink);
+    font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: opacity .2s;
+  }
+  .btn-primary:hover { opacity: .85; }
+  .hero-scroll-hint {
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(253,250,247,.35); display: flex; align-items: center; gap: .7rem;
+  }
+  .hero-scroll-hint::before {
+    content: ''; display: block; width: 40px; height: 1px; background: rgba(201,169,110,.4);
+  }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 6rem;
+    display: flex; flex-direction: column; gap: 2rem; text-align: right;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--white); line-height: 1;
+  }
+  .stat-label {
+    font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(201,169,110,.7); margin-top: .2rem;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-line {
+    width: 100%; height: 1px; background: var(--beige);
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; padding: 8rem 4rem;
+    background: var(--cream);
+  }
+  .intro-left { padding-right: 5rem; }
+  .intro-tag {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .intro-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 300; line-height: 1.2;
+  }
+  .intro-heading em { font-style: italic; color: var(--muted); }
+  .intro-right {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-left: 2rem; border-left: 1px solid var(--beige);
+  }
+  .intro-body {
+    font-size: .95rem; line-height: 1.85; color: rgba(26,26,26,.65);
+    max-width: 440px;
+  }
+  .intro-body + .intro-body { margin-top: 1.2rem; }
+  .intro-signature {
+    margin-top: 3rem; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; color: var(--muted);
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); padding: 7rem 0; overflow: hidden; }
+  .services-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 0 4rem 3.5rem;
+  }
+  .section-eyebrow {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+  }
+  .services-scroll {
+    display: flex; gap: 0;
+    padding: 0 4rem;
+    cursor: grab;
+  }
+  .service-card {
+    flex: 0 0 320px; padding: 3rem 2.5rem;
+    border: 1px solid var(--beige);
+    position: relative; overflow: hidden;
+    transition: border-color .3s;
+    cursor: pointer;
+  }
+  .service-card:not(:first-child) { margin-left: -1px; }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--ink); transform: translateY(101%);
+    transition: transform .45s cubic-bezier(.16,1,.3,1);
+  }
+  .service-card:hover::before { transform: translateY(0); }
+  .service-card:hover .service-num,
+  .service-card:hover .service-name,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-price { color: var(--white); }
+  .service-card:hover .service-price { color: var(--gold); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300; line-height: 1;
+    color: var(--beige); transition: color .3s;
+    position: relative; z-index: 1;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; margin-top: 1.5rem;
+    position: relative; z-index: 1; transition: color .3s;
+  }
+  .service-desc {
+    font-size: .82rem; line-height: 1.7; margin-top: .8rem;
+    color: rgba(26,26,26,.55); position: relative; z-index: 1; transition: color .3s;
+  }
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; margin-top: 2rem;
+    color: var(--gold); position: relative; z-index: 1; transition: color .3s;
+  }
+
+  /* ── WHY US ── */
+  .why { background: var(--cream); padding: 8rem 4rem; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    margin-top: 4rem; background: var(--beige);
+  }
+  .why-item {
+    background: var(--cream); padding: 3rem 2.5rem;
+  }
+  .why-icon {
+    width: 36px; height: 36px; margin-bottom: 1.8rem;
+    color: var(--gold);
+  }
+  .why-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; margin-bottom: .8rem;
+  }
+  .why-item p {
+    font-size: .85rem; line-height: 1.8; color: rgba(26,26,26,.6);
+  }
+
+  /* ── TEAM ── */
+  .team { background: var(--ink); padding: 8rem 4rem; }
+  .team .section-eyebrow { color: var(--gold); }
+  .team .section-title { color: var(--white); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 4rem; background: rgba(255,255,255,.06);
+  }
+  .team-card {
+    background: var(--ink); padding: 3rem 2.5rem;
+    border-top: 1px solid rgba(201,169,110,.2);
+    transition: background .3s;
+  }
+  .team-card:hover { background: rgba(201,169,110,.06); }
+  .team-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--muted), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--white); font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--white);
+  }
+  .team-role {
+    font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--gold); margin-top: .3rem;
+  }
+  .team-bio {
+    font-size: .82rem; line-height: 1.75; color: rgba(253,250,247,.45);
+    margin-top: 1.2rem;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--beige); padding: 8rem 4rem; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .review {
+    background: var(--white); padding: 2.5rem;
+    border-bottom: 3px solid transparent;
+    transition: border-color .3s;
+  }
+  .review:hover { border-bottom-color: var(--gold); }
+  .review-stars { color: var(--gold); font-size: .9rem; letter-spacing: .1em; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; line-height: 1.7;
+    margin: 1rem 0 1.5rem; color: var(--ink);
+  }
+  .review-author {
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── BOOKING / CTA ── */
+  .booking {
+    background: var(--cream); padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .booking-left .section-title { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+  .booking-left p {
+    font-size: .9rem; line-height: 1.8; color: rgba(26,26,26,.6);
+    margin-top: 1.5rem; max-width: 380px;
+  }
+  .booking-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-field {
+    display: flex; flex-direction: column; gap: .4rem;
+  }
+  .form-field label {
+    font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted);
+  }
+  .form-field input,
+  .form-field select {
+    border: none; border-bottom: 1px solid var(--beige);
+    background: transparent; padding: .7rem 0;
+    font-family: 'Inter', sans-serif; font-size: .9rem;
+    color: var(--ink); outline: none;
+    transition: border-color .2s;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus,
+  .form-field select:focus { border-bottom-color: var(--gold); }
+  .form-submit {
+    align-self: flex-start; margin-top: .8rem;
+    padding: .9rem 2.6rem; background: var(--ink); color: var(--white);
+    font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+    border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: background .2s;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 5rem 4rem 3rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand .nav-logo { color: var(--white); display: block; margin-bottom: 1rem; }
+  .footer-brand p {
+    font-size: .82rem; line-height: 1.75; color: rgba(253,250,247,.4);
+    max-width: 260px;
+  }
+  .footer-col h4 {
+    font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .7rem; }
+  .footer-col ul li a {
+    font-size: .82rem; color: rgba(253,250,247,.45); text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-col p { font-size: .82rem; color: rgba(253,250,247,.45); line-height: 1.8; }
+  .footer-bottom {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: .72rem; color: rgba(253,250,247,.3); letter-spacing: .05em; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    .intro { grid-template-columns: 1fr; padding: 5rem 1.5rem; }
+    .intro-left { padding-right: 0; margin-bottom: 3rem; }
+    .intro-right { border-left: none; padding-left: 0; border-top: 1px solid var(--beige); padding-top: 3rem; }
+    .services-header, .services-scroll { padding: 0 1.5rem; }
+    .services-scroll { overflow-x: auto; padding-bottom: 1rem; }
+    .why, .team, .testimonials, .booking { padding: 5rem 1.5rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .booking { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 4rem 1.5rem 2rem; }
+    .footer-bottom { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">AURA</a>
+  <ul class="nav-links">
+    <li><a href="#services">Послуги</a></li>
+    <li><a href="#team">Команда</a></li>
+    <li><a href="#reviews">Відгуки</a></li>
+    <li><a href="#contacts">Контакти</a></li>
+  </ul>
+  <a class="nav-cta" href="#booking">Записатись</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">КРАСА</div>
+  <div class="hero-eyebrow">Салон краси · Львів</div>
+  <h1 class="hero-title">
+    Місце, де<br>
+    <em>краса</em> стає<br>
+    ритуалом
+  </h1>
+  <p class="hero-sub">
+    Преміальний догляд, майстри з душею та простір, що дає спокій — усе це AURA.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#booking">Записатись зараз</a>
+    <span class="hero-scroll-hint">Дізнатися більше</span>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Років досвіду</div>
+    </div>
+    <div>
+      <div class="stat-num">2400</div>
+      <div class="stat-label">Задоволених клієнток</div>
+    </div>
+    <div>
+      <div class="stat-num">15</div>
+      <div class="stat-label">Майстрів</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-left fade-up">
+    <div class="intro-tag">Наша філософія</div>
+    <h2 class="intro-heading">
+      Більше ніж<br>
+      салон — це<br>
+      <em>ваш простір</em>
+    </h2>
+  </div>
+  <div class="intro-right fade-up">
+    <p class="intro-body">
+      AURA — це місце, де кожний візит стає особистою церемонією. Ми не просто робимо зачіску чи манікюр. Ми створюємо досвід, який залишається з вами надовго.
+    </p>
+    <p class="intro-body">
+      Кожна деталь — від аромату в залі до текстури рушників — обрана з думкою про вас. Тут ви відключаєтеся від метушні та повертаєте собі себе.
+    </p>
+    <div class="intro-signature">Olena Kovalenko, засновниця</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="fade-up">
+      <div class="section-eyebrow">Що ми робимо</div>
+      <h2 class="section-title">Наші послуги</h2>
+    </div>
+  </div>
+  <div class="services-scroll">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-name">Волосся & Стрижка</div>
+      <div class="service-desc">Стрижки, укладки та відновлювальні процедури від провідних стилістів. Підбір образу під ваш тип обличчя та стиль життя.</div>
+      <div class="service-price">від 450 грн</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-name">Колористика</div>
+      <div class="service-desc">Фарбування, балаяж, омбре та техніки освітлення. Лише безпечні засоби преміум-класу, що зберігають здоров'я волосся.</div>
+      <div class="service-price">від 900 грн</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-name">Манікюр & Педикюр</div>
+      <div class="service-desc">Класичний, апаратний, гель-лак. Кожна деталь під контролем: від форми нігтя до фінального покриття.</div>
+      <div class="service-price">від 350 грн</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <div class="service-name">Брови & Вії</div>
+      <div class="service-desc">Корекція та оформлення брів, ламінування, нарощування вій. Підкреслюємо природну красу без зайвої штучності.</div>
+      <div class="service-price">від 280 грн</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">05</div>
+      <div class="service-name">Догляд за шкірою</div>
+      <div class="service-desc">Чистки, маски, масажі обличчя та spa-ритуали. Ваша шкіра отримує те, чого потребує саме вона.</div>
+      <div class="service-price">від 600 грн</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">06</div>
+      <div class="service-name">Весільний образ</div>
+      <div class="service-desc">Пробний макіяж, зачіска та повний супровід у день свята. Вихід зал зупиниться, щоб подивитись на вас.</div>
+      <div class="service-price">від 2 400 грн</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-eyebrow fade-up">Чому AURA</div>
+  <h2 class="section-title fade-up">Те, що робить нас<br>особливими</h2>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <h3>Майстри вищого класу</h3>
+      <p>Кожен фахівець AURA проходить власний добір та постійне навчання. Ми запрошуємо лише тих, хто любить свою справу.</p>
+    </div>
+    <div class="why-item fade-up">
+      <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <h3>Лише преміум продукти</h3>
+      <p>L'Oréal Professionnel, Kerastase, OPI — ми підбираємо засоби, які дбають про вас, а не просто дають короткостроковий ефект.</p>
+    </div>
+    <div class="why-item fade-up">
+      <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <h3>Повага до вашого часу</h3>
+      <p>Точний розклад, онлайн-запис та нагадування. Ми цінуємо кожну хвилину так само, як і ви.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="section-eyebrow fade-up">Наші майстри</div>
+  <h2 class="section-title fade-up">Команда AURA</h2>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">О</div>
+      <div class="team-name">Олена Коваленко</div>
+      <div class="team-role">Засновниця · Топ-стиліст</div>
+      <p class="team-bio">Понад 12 років у індустрії. Навчалась у Мілані та Лондоні. Спеціалізація: авторська колористика та весільні образи.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">М</div>
+      <div class="team-name">Марія Петренко</div>
+      <div class="team-role">Майстер манікюру</div>
+      <p class="team-bio">Конкурсна майстриня з 7-річним досвідом. Авторські дизайни, які стали відомі в Instagram-спільноті. Чистота та увага до деталей — її підпис.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">С</div>
+      <div class="team-name">Соломія Іванців</div>
+      <div class="team-role">Косметолог · Бровіст</div>
+      <p class="team-bio">Сертифікована косметологиня, фахівець із догляду за шкірою. Допомагає клієнткам відновити природне сяйво та виробити ефективний ритуал догляду.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-eyebrow fade-up">Відгуки</div>
+  <h2 class="section-title fade-up">Що кажуть наші клієнтки</h2>
+  <div class="reviews-grid">
+    <div class="review fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Вперше прийшла сюди рік тому — і більше не шукаю іншого салону. Тут тебе чують, бачать і розуміють. Це рідкість.»</p>
+      <div class="review-author">Анна Мельник, постійна клієнтка</div>
+    </div>
+    <div class="review fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Весільний образ від Олени — найкраще вкладення у своє свято. Усі гості питали, хто мій стиліст. Дякую безмежно!»</p>
+      <div class="review-author">Катерина Дорошенко, наречена</div>
+    </div>
+    <div class="review fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Манікюр тримається три тижні без єдиного скола. Соломія вирівняла шкіру обличчя за три процедури. Я просто закохана в цей салон.»</p>
+      <div class="review-author">Оксана Кравець, клієнтка</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-left fade-up">
+    <div class="section-eyebrow">Онлайн-запис</div>
+    <h2 class="section-title">Забронюйте<br>свій час</h2>
+    <p>Заповніть форму — ми зв'яжемось із вами протягом години та підтвердимо запис. Або телефонуйте прямо зараз.</p>
+    <p style="margin-top:1rem; font-size:.9rem; color:var(--gold); font-family:'Cormorant Garamond',serif; font-style:italic;">+38 (067) 123 45 67</p>
+  </div>
+  <div class="booking-right fade-up">
+    <div class="booking-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Ваше ім'я</label>
+          <input type="text" placeholder="Олена">
+        </div>
+        <div class="form-field">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+38 (0__)">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Послуга</label>
+          <select>
+            <option value="">Оберіть послугу</option>
+            <option>Стрижка та укладка</option>
+            <option>Колористика</option>
+            <option>Манікюр / Педикюр</option>
+            <option>Брови & Вії</option>
+            <option>Догляд за шкірою</option>
+            <option>Весільний образ</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Зручна дата</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Коментар (необов'язково)</label>
+        <input type="text" placeholder="Побажання або запитання">
+      </div>
+      <button class="form-submit">Надіслати запит →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacts">
+  <div class="footer-brand">
+    <a class="nav-logo" href="#">AURA</a>
+    <p>Преміальний салон краси у серці Львова. Ваш ритуал починається тут.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Послуги</h4>
+    <ul>
+      <li><a href="#">Волосся & Стрижка</a></li>
+      <li><a href="#">Колористика</a></li>
+      <li><a href="#">Манікюр</a></li>
+      <li><a href="#">Брови & Вії</a></li>
+      <li><a href="#">Косметологія</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Салон</h4>
+    <ul>
+      <li><a href="#">Про нас</a></li>
+      <li><a href="#">Команда</a></li>
+      <li><a href="#">Відгуки</a></li>
+      <li><a href="#">Акції</a></li>
+      <li><a href="#">Подарункові сертифікати</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Контакти</h4>
+    <p>вул. Князя Романа, 7<br>Львів, 79000</p>
+    <p style="margin-top:.8rem;">+38 (067) 123 45 67</p>
+    <p>aura.lviv@gmail.com</p>
+    <p style="margin-top:.8rem;">Пн–Сб: 9:00 – 20:00<br>Нд: 10:00 – 18:00</p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 AURA Beauty Studio. Всі права захищені.</p>
+  <p>Instagram · Facebook · TikTok</p>
+</div>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Fade-up on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger siblings
+        const siblings = e.target.parentElement.querySelectorAll('.fade-up');
+        siblings.forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
